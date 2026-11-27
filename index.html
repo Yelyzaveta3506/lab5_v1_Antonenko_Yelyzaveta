@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автокорекція тексту новин | Лабораторна робота №5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Автокорекція тексту новин</h1>
+        <p id="status">Завантаження словника...</p>
+
+        <!-- Поле для введення англійського тексту користувачем -->
+        <label for="textInput">Введіть текст для перевірки:</label>
+        <textarea id="textInput" rows="5"
+            placeholder="Наприклад: The presidnet said the goverment wil hold an electon tomorow."></textarea>
+
+        <!-- Кнопка стає активною після завантаження vocab.json -->
+        <button id="correctBtn" disabled>Виправити текст</button>
+
+        <!-- Виправлений текст (зі підсвіченими замінами) та перелік замін -->
+        <div id="result"></div>
+        <p id="changes"></p>
+    </main>
+
+    <script src="code.js"></script>
+</body>
+</html>
