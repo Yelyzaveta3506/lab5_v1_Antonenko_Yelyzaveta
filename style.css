@@ -1,50 +1,199 @@
-/* Мінімальні стилі сторінки автокорекції (ЛР №5) */
-
-body {
-    max-width: 720px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
+:root {
+    /* Основна палітра та типографіка сторінки */
+    color-scheme: light;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #23332f;
+    background: #f2f5f1;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    --ink: #23332f;
+    --muted: #71817a;
+    --green: #23745c;
+    --green-dark: #195b48;
+    --line: #dce5df;
 }
 
-/* Заголовок і результат у «газетному» стилі, адже працюємо з новинами */
-h1, #result {
+/* Єдина модель розрахунку розмірів для всіх елементів */
+* {
+    box-sizing: border-box;
+}
+
+/* М'який фон сторінки з декоративними світлими акцентами */
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(2rem, 8vh, 5rem) 1.25rem;
+    background:
+        radial-gradient(ellipse at 10% 5%, rgba(196, 221, 204, 0.48), transparent 34rem),
+        radial-gradient(ellipse at 95% 90%, rgba(221, 232, 215, 0.5), transparent 30rem),
+        #f2f5f1;
+    line-height: 1.6;
+}
+
+/* Центральна картка з вмістом форми */
+main {
+    width: min(100%, 790px);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3.25rem);
+    border: 1px solid rgba(220, 229, 223, 0.9);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 24px 70px rgba(38, 64, 51, 0.1), 0 3px 10px rgba(38, 64, 51, 0.04);
+}
+
+/* Заголовок у газетному стилі та декоративне підкреслення */
+h1 {
+    margin: 0 0 0.5rem;
+    color: var(--ink);
     font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+h1::after {
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: 1rem;
+    border-radius: 999px;
+    background: #76a98e;
+    content: "";
+}
+
+/* Допоміжний текст: стан словника та список виправлень */
+#status,
+#changes {
+    color: var(--muted);
+    font-size: 0.925rem;
+}
+
+#status {
+    margin: 1rem 0 1.6rem;
+}
+
+/* Підпис і поле для введення тексту */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #344a40;
+    font-size: 0.95rem;
+    font-weight: 650;
 }
 
 textarea {
     display: block;
     width: 100%;
-    box-sizing: border-box;
-    padding: 0.5rem;
+    min-height: 9rem;
+    resize: vertical;
+    padding: 1rem 1.1rem;
+    border: 1px solid #cbd8d0;
+    border-radius: 12px;
+    outline: none;
+    background: #fbfcfb;
+    color: var(--ink);
     font: inherit;
+    line-height: 1.65;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
+/* Видимий стан фокуса допомагає зрозуміти, де вводиться текст */
+textarea::placeholder {
+    color: #9aa8a0;
+}
+
+textarea:focus {
+    border-color: #5d9b7d;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(93, 155, 125, 0.15);
+}
+
+/* Основна кнопка дії та її інтерактивні стани */
 button {
-    margin: 0.75rem 0;
-    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin: 1rem 0 1.25rem;
+    padding: 0.7rem 1.35rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--green);
+    box-shadow: 0 4px 10px rgba(35, 116, 92, 0.18);
+    color: #fff;
     font: inherit;
+    font-weight: 650;
     cursor: pointer;
+    transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-/* Блок із результатом зберігає переноси рядків введеного тексту */
+button:not(:disabled):hover {
+    transform: translateY(-1px);
+    background: var(--green-dark);
+    box-shadow: 0 7px 16px rgba(35, 116, 92, 0.22);
+}
+
+button:not(:disabled):active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(93, 155, 125, 0.4);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    background: #aab9b1;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Результат зберігає переноси рядків і має окремий газетний стиль */
 #result {
-    min-height: 3.5rem;
-    padding: 0.75rem;
-    border: 1px solid #ccc;
-    background: #f8f8f4;
+    min-height: 4rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f7f9f6;
+    color: #2b3a34;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-/* Підсвічування виправлених слів */
+/* Виправлені слова виділяються м'яким зеленим кольором */
 mark {
-    background: #d1e7dd;
-    padding: 0 0.2rem;
-    border-radius: 3px;
+    padding: 0.08em 0.22em;
+    border-radius: 4px;
+    background: #d8eee0;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    color: #245c43;
 }
 
-#status, #changes {
-    color: #666;
-    font-size: 0.9rem;
+/* Відступи й перенесення довгого переліку змін */
+#changes {
+    margin: 1rem 0 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* На вузьких екранах зменшуємо поля, щоб картка мала більше місця */
+@media (max-width: 520px) {
+    body {
+        padding: 1rem 0.75rem;
+    }
+
+    main {
+        padding: 1.4rem 1.1rem;
+        border-radius: 16px;
+    }
+
+    #result {
+        font-size: 1rem;
+    }
 }
